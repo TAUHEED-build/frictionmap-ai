@@ -185,7 +185,7 @@ export function runPageAudit(ctx: InspectionContext): {
   allImages.each((_, el) => {
     const alt = $(el).attr('alt');
     const src = $(el).attr('src') || 'unknown';
-    if (alt === undefined || alt === null || alt.trim() === '') {
+    if (alt === undefined || alt === null) {
       imagesWithoutAlt++;
       if (problematicImages.length < 3) {
         problematicImages.push(`<img src="${src.substring(0, 45)}...">`);
