@@ -72,6 +72,7 @@ async function runTests() {
       <!-- No H1 heading -->
       <h2>Secondary Section</h2>
       <img src="test.jpg"> <!-- Missing alt -->
+      <img src="decorative.svg" alt=""> <!-- Decorative image -->
       <a href="/shop">Click here</a> <!-- Vague CTA -->
       <form>
         <input type="text" name="email" placeholder="Your email"> <!-- Missing label -->
@@ -89,6 +90,15 @@ async function runTests() {
   });
 
   const findingTitles = auditResult.findings.map(f => f.title);
+
+  const altFinding = auditResult.findings.find(
+    f => f.title.includes('Missing Descriptive Alt Text')
+  );
+
+  assert(
+    Boolean(altFinding && altFinding.evidence.includes('1 of 2 images')),
+    'Does not flag decorative images with empty alt text'
+  );
 
   assert(
     findingTitles.some(t => t.includes('Missing Page Title')),
